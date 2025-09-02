@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi App — PWA Offline</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+  <h1>Mi App Offline</h1>
+  <p>Funciona sin internet gracias al Service Worker 🚀</p>
+  <p>Prueba a instalarla desde el navegador en tu móvil/PC.</p>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log("Service Worker registrado"))
+      .catch(err => console.error("Error:", err));
+    }
+  </script>
+</body>
+</html>
